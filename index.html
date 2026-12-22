@@ -141,6 +141,47 @@ header.band .wrap{position:relative;z-index:1}
 @keyframes shine{60%,100%{transform:translateX(120%)}}
 .pjc .im a{transform:translateZ(20px)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}.mq .tr{animation:none}#scene{display:none}}
+
+/* ===== section entrances v2 (calm, identity) ===== */
+.e{transition:opacity 1.1s cubic-bezier(.16,.84,.3,1),transform 1.2s cubic-bezier(.16,.84,.3,1),filter 1.1s,clip-path 1.3s cubic-bezier(.16,.84,.3,1);will-change:transform,opacity}
+.e-up{opacity:0;transform:translateY(46px)}
+.e-flip{opacity:0;transform:perspective(900px) rotateX(55deg) translateY(40px);transform-origin:50% 100%}
+.e-zoom{opacity:0;transform:scale(.86);filter:blur(10px)}
+.e-side{opacity:0;transform:translateX(calc(var(--dir,1)*80px)) rotateY(calc(var(--dir,1)*-12deg))}
+.e-swing{opacity:0;transform:perspective(1000px) rotateY(-35deg) translateZ(-60px)}
+.e-clip{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(20px)}
+.e-blur{opacity:0;filter:blur(16px);transform:scale(1.04)}
+.e.on{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+/* heading: kicker trail line + title mask */
+.head .kick{position:relative;display:inline-flex;align-items:center;gap:10px}
+.head .kick::before{content:"";width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff5a1f);box-shadow:0 0 12px #ff5a1f;transition:width 1.2s cubic-bezier(.16,.84,.3,1) .2s}
+.head.on .kick::before{width:46px}
+.head h2{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1.2s cubic-bezier(.16,.84,.3,1) .15s,transform 1.2s cubic-bezier(.16,.84,.3,1) .15s}
+.head.on h2{clip-path:inset(0 0 -10% 0);transform:none}
+.head p{opacity:0;transition:opacity 1s .45s}.head.on p{opacity:1}
+/* comet that flies across each section when it enters */
+.band{position:relative}
+.cm{position:absolute;inset-inline-start:-10%;top:28px;width:220px;height:3px;border-radius:3px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,90,31,.7),#ffd9bd);filter:drop-shadow(0 0 8px #ff5a1f)}
+.band.on .cm{animation:comet 2.6s cubic-bezier(.4,0,.2,1) .1s 1 both}
+@keyframes comet{0%{opacity:0;transform:translateX(0) rotate(-8deg)}15%{opacity:1}100%{opacity:0;transform:translateX(130vw) rotate(-8deg)}}
+html[dir=rtl] .cm{inset-inline-start:auto;inset-inline-end:-10%}
+html[dir=rtl] .band.on .cm{animation-name:cometr}
+@keyframes cometr{0%{opacity:0;transform:translateX(0) rotate(8deg) scaleX(-1)}15%{opacity:1}100%{opacity:0;transform:translateX(-130vw) rotate(8deg) scaleX(-1)}}
+/* floating embers (calm ambient) */
+#embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ff7a3d;box-shadow:0 0 10px #ff5a1f;opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0)}10%{opacity:.7}90%{opacity:.4}100%{opacity:0;transform:translate(var(--dx),-105vh)}}
+main,section,footer,.mq{position:relative;z-index:1}
+/* hero mark draws itself (visible on phones too) */
+.hmark{position:absolute;inset-inline-end:4%;top:6%;width:min(46vw,300px);opacity:.9;z-index:0;pointer-events:none}
+.hmark path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 2.4s cubic-bezier(.16,.84,.3,1) .3s forwards}
+.hmark circle{transform-origin:49px 15.8px;animation:pulse 3.2s ease-in-out 1.8s infinite;opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.5;transform:scale(1.35)}}
+.pjc .im a{opacity:0;transform:translateY(20px) scale(.95);transition:opacity .8s,transform .9s cubic-bezier(.16,.84,.3,1)}
+.pjc.on .im a{opacity:1;transform:none}
+.pjc.on .im a:nth-child(2){transition-delay:.12s}.pjc.on .im a:nth-child(3){transition-delay:.24s}.pjc.on .im a:nth-child(4){transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){.e,.head h2,.head p{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}#embers,.cm{display:none}.hmark path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -158,9 +199,10 @@ header.band .wrap{position:relative;z-index:1}
   </div>
 </nav>
 
-<div id="glow"></div>
+<div id="glow"></div><div id="embers" aria-hidden="true"></div>
 <header class="band" id="top">
   <canvas id="scene" aria-hidden="true"></canvas>
+  <svg class="hmark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="8" y1="56" x2="50" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0"/><stop offset=".6" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb48a"/></linearGradient></defs><path d="M7 57C11 37 25 20 48 15" fill="none" stroke="url(#hg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="49" cy="15.8" r="5" fill="#ff7a3d" fill-opacity=".35"/><circle cx="49" cy="15.8" r="2.6" fill="#ffd9bd"/></svg>
   <div class="wrap hero">
     <div>
       <div class="kick" data-t="hk"></div>
@@ -323,10 +365,15 @@ d.addEventListener('close',()=>pv.pause());
 
 <script type="module">
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// reveal + tilt
-document.querySelectorAll('.head,.svc>div,.pk>div,.steps>div,.pjc,.grid>*,.ct>*').forEach(e=>e.classList.add('rv'));
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach((e,i)=>{e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)});watch();setTimeout(watch,800);
+// section entrances (each section its own motion)
+const map=[['#services .svc>div','e-flip'],['#work .grid>*','e-zoom'],['#projects .pjc','e-side'],['#pricing .pk>div','e-swing'],['#process .steps>div','e-up'],['#contact .ct>*','e-blur'],['.mq','e-clip']];
+document.querySelectorAll('section.band,header.band').forEach(b=>{if(b.id!=='top'){const c=document.createElement('i');c.className='cm';b.prepend(c)}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+const apply=()=>{map.forEach(([sel,cls])=>document.querySelectorAll(sel).forEach((e,i)=>{if(e.classList.contains('e'))return;e.classList.add('e',cls);e.style.setProperty('--dir',i%2?-1:1);e.style.transitionDelay=(i%4)*120+'ms';io.observe(e)}));document.querySelectorAll('.head,section.band').forEach(e=>io.observe(e))};apply();setTimeout(apply,900);
+// embers
+if(!RM){const em=document.getElementById('embers'),n=innerWidth<700?14:26;for(let i=0;i<n;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.animationDuration=(14+Math.random()*16)+'s';d.style.animationDelay=(-Math.random()*20)+'s';const z=1+Math.random()*3;d.style.width=d.style.height=z+'px';em.appendChild(d)}}
+// count-up stats
+document.querySelectorAll('.stats b').forEach(b=>{const m=b.textContent.match(/\d+/);if(!m||RM)return;const n=+m[0],pre=b.textContent.slice(0,m.index),post=b.textContent.slice(m.index+m[0].length);if(b.textContent.includes(':'))return;let k=0;const st=performance.now();const f=t=>{const p=Math.min(1,(t-st)/1600);b.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+post;if(p<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),700)});
 const fine=matchMedia('(pointer:fine)').matches;
 if(fine&&!RM){document.querySelectorAll('.svc>div,.pk>div,.pjc,.reel').forEach(c=>{c.classList.add('tilt');c.addEventListener('mousemove',ev=>{const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
  const g=document.getElementById('glow');addEventListener('pointermove',e=>g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`)}else{document.getElementById('glow').remove()}
@@ -353,7 +400,7 @@ const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.4,.012,8,160),new THREE.Mes
 const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-9,-2,1),new THREE.Vector3(-5,-1.4,0),new THREE.Vector3(-1.5,0,-.5),new THREE.Vector3(1.2,1,-1),new THREE.Vector3(2.6,1.6,-1)]);
 const trail=new THREE.Mesh(new THREE.TubeGeometry(curve,200,.045,8,false),new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:.0,blending:THREE.AdditiveBlending}));S.add(trail);
 const spark=new THREE.Sprite(halo.material.clone());spark.scale.set(1.4,1.4,1);S.add(spark);
-let W=0,H=0;const size=()=>{W=hd.clientWidth;H=hd.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();const m=W<860;sun.position.set(m?2.2:-.4,m?4.6:2.5,-2);sun.scale.setScalar(m?.5:1);trail.visible=!m;spark.visible=!m};size();addEventListener('resize',size);
+let W=0,H=0;const size=()=>{W=hd.clientWidth;H=hd.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();const m=W<860;sun.position.set(m?.6:-.4,m?-.2:2.5,m?-6:-2);sun.scale.setScalar(m?.7:1);halo.material.opacity=m?.5:.9;trail.visible=!m;spark.visible=!m};size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hd);
 const t0=performance.now();
@@ -361,7 +408,7 @@ const t0=performance.now();
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=(i*N+j)*3,x=a[k],z=a[k+2];a[k+1]=Math.sin(x*.35+t*.6)*.45+Math.cos(z*.4+t*.4)*.35+Math.sin((x+z)*.15+t*.3)*.5}
 geo.attributes.position.needsUpdate=true;
 ring.rotation.x=t*.35;ring.rotation.y=t*.5;ring2.rotation.x=-t*.2;ring2.rotation.z=t*.25;
-halo.material.opacity=.85+Math.sin(t*2)*.15;
+halo.material.opacity=(W<860?.45:.85)+Math.sin(t*1.2)*.12;
 trail.material.opacity=Math.min(.85,t*.5);const u=(t*.18)%1;spark.position.copy(curve.getPointAt(u));
 C.position.x+=(mx*1.6-C.position.x)*.04;C.position.y+=(1.6-my*1.2-C.position.y)*.04;C.lookAt(0,.3,0);
 R.render(S,C)})();
