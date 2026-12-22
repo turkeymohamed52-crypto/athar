@@ -343,8 +343,8 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=(i*N+j)*3;pos[k]=(i/N-.5)*34;po
 geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
 const dots=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd9c3a1,size:.05,transparent:true,opacity:.55}));dots.position.y=-2.2;S.add(dots);
 // glowing orb (sun) + halo
-const orb=new THREE.Mesh(new THREE.SphereGeometry(.55,48,48),new THREE.MeshBasicMaterial({color:0xffd9bd}));
-const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,122,61,.95)');gr.addColorStop(.25,'rgba(255,90,31,.45)');gr.addColorStop(1,'rgba(255,90,31,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(6,6,1);
+const orb=new THREE.Mesh(new THREE.SphereGeometry(.55,48,48),new THREE.MeshBasicMaterial({color:0xffb48a}));
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,122,61,.95)');gr.addColorStop(.25,'rgba(255,90,31,.45)');gr.addColorStop(1,'rgba(255,90,31,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(8,8,1);
 const sun=new THREE.Group();sun.add(orb,halo);S.add(sun);
 // 3D ring (portal)
 const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.035,16,160),new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:.9}));
