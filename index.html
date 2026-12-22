@@ -71,6 +71,16 @@ header.band{background:radial-gradient(60% 70% at 25% 55%,rgba(255,90,31,.16),tr
 .card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover img,.card:hover video{transform:scale(1.04)}
 .card .cap{position:absolute;inset-inline:0;bottom:0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;font-weight:700}
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.pjc{background:var(--surface,#171513);border:1px solid #2a2622;border-radius:18px;padding:16px}
+.pjc h3{margin:0 0 4px;font-family:Montserrat,sans-serif;letter-spacing:.08em}
+.pjc .tg{display:inline-block;font-size:12px;color:#ff5a1f;border:1px solid #ff5a1f55;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.pjc p{margin:0 0 12px;color:#a89e91;font-size:14px}
+.pjc .im{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pjc .im a{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#221d18}
+.pjc .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pjc .im a:hover img{transform:scale(1.06)}
+@media(max-width:820px){.pj{grid-template-columns:1fr}}
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -113,6 +123,7 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
   <div class="links">
     <a href="#services" data-t="nav1"></a>
     <a href="#work" data-t="nav2"></a>
+    <a href="#projects" data-t="navp"></a>
     <a href="#pricing" data-t="nav3"></a>
     <button class="lang" id="lang" type="button">English</button>
     <a class="btn f" href="#contact" style="min-height:40px;padding:0 18px" data-t="navc"></a>
@@ -159,7 +170,14 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
   </div>
 </section>
 
-<section class="band alt" id="pricing">
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <div class="head"><div class="kick" data-t="jk"></div><h2 data-t="jh"></h2><p data-t="jp"></p></div>
+    <div class="pj"><div class="pjc"><span class="tg" data-t="cn"></span><h3>MISK AL LAYL</h3><p data-t="pj1"></p><div class="im"><a href="work/a30.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a30.jpg" alt="MISK AL LAYL"></a><a href="work/a31.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a31.jpg" alt="MISK AL LAYL"></a><a href="work/a28.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a28.jpg" alt="MISK AL LAYL"></a><a href="work/a29.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a29.jpg" alt="MISK AL LAYL"></a></div></div><div class="pjc"><span class="tg" data-t="cn"></span><h3>RIMAL</h3><p data-t="pj2"></p><div class="im"><a href="work/a34.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a34.jpg" alt="RIMAL"></a><a href="work/a32.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a32.jpg" alt="RIMAL"></a><a href="work/a35.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a35.jpg" alt="RIMAL"></a><a href="work/a33.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a33.jpg" alt="RIMAL"></a></div></div><div class="pjc"><span class="tg" data-t="cn"></span><h3>DALLAH</h3><p data-t="pj3"></p><div class="im"><a href="work/a38.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a38.jpg" alt="DALLAH"></a><a href="work/a37.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a37.jpg" alt="DALLAH"></a><a href="work/a36.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a36.jpg" alt="DALLAH"></a><a href="work/a39.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a39.jpg" alt="DALLAH"></a></div></div><div class="pjc"><span class="tg" data-t="cn"></span><h3>ATHAR · أثر</h3><p data-t="pj4"></p><div class="im"><a href="work/a42.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a42.jpg" alt="ATHAR · أثر"></a><a href="work/a43.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a43.jpg" alt="ATHAR · أثر"></a><a href="work/a41.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a41.jpg" alt="ATHAR · أثر"></a><a href="work/a40.jpg" target="_blank" rel="noopener"><img loading="lazy" src="work/a40.jpg" alt="ATHAR · أثر"></a></div></div></div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
   <div class="wrap">
     <div class="head"><div class="kick" data-t="pk"></div><h2 data-t="ph"></h2><p data-t="pp"></p></div>
     <div class="pk">
@@ -172,7 +190,7 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
   </div>
 </section>
 
-<section class="band" id="process">
+<section class="band alt" id="process">
   <div class="wrap">
     <div class="head"><div class="kick" data-t="rk"></div><h2 data-t="rh"></h2></div>
     <div class="steps">
@@ -184,7 +202,7 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
   </div>
 </section>
 
-<section class="band alt" id="contact">
+<section class="band" id="contact">
   <div class="wrap ct">
     <div><h2 data-t="ch"></h2><p class="mute" data-t="cp"></p></div>
     <div class="box">
@@ -209,7 +227,7 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
 {
 const B='https://turkeymohamed52-crypto.github.io/mnstudio/';
 const T={
-ar:{nav1:"الخدمات",nav2:"الأعمال",nav3:"الباقات",navc:"اطلب فيديو مجاني",
+ar:{navp:"المشاريع",jk:"المشاريع",jh:"كامبينات كاملة بالذكاء الاصطناعي",jp:"مشاريع Concept لبراندات من تأليفنا، علشان تشوف نقدر نعمل إيه لبراندك. كل صورة هنا معمولة بالذكاء الاصطناعي من غير ستوديو ولا لوكيشن.",cn:"Concept",pj1:"كامبين برفان: زجاجة واحدة، صقر، وصحرا وقت الغروب.",pj2:"كامبين عبايات: سلالم حجر، أقواس، ورياح على الكثبان.",pj3:"كامبين قهوة عربي: الصبّة، البخار، والجلسة.",pj4:"إعلانات أثر بخط عربي عصري.",nav1:"الخدمات",nav2:"الأعمال",nav3:"الباقات",navc:"اطلب فيديو مجاني",
 hk:"إيجنسي إعلانات بالذكاء الاصطناعي فقط",h1:"إعلانات تسيب <em>أثر</em>",
 hp:"إيجنسي كاملة بالذكاء الاصطناعي: إعلانات فيديو، صور منتجات، لوجو وهوية، مواقع، ومحتوى سوشيال. من غير تصوير ولا لوكيشن. للبراندات في الخليج ومصر.",
 hc1:"اطلب فيديو تجريبي مجاني",hc2:"شوف الشغل",s1b:"48 ساعة",s1:"أول فيديو في إيدك",s2:"جاهز للريلز والإعلانات",s3b:"من 5 صور",s3:"نعمل إعلان كامل",
@@ -227,7 +245,7 @@ r1:"تبعتلنا الصور",r1p:"صور المنتج واللوجو، ولو 
 r3:"التنفيذ",r3p:"بنولّد المشاهد بالذكاء الاصطناعي ونعمل المونتاج.",r4:"التسليم",r4p:"بتستلم الفيديو جاهز للنشر، ومعاك تعديلين.",
 ch:"خلّي إعلانك الجاي يسيب أثر",cp:"ابعتلنا اسم البراند وصورة منتج واحد، ونعملك فيديو تجريبي 10 ثواني مجانًا.",
 cw:"كلمنا على واتساب",ce:"ابعتلنا إيميل",ci:"تابع شغلنا على إنستجرام",ft:"القاهرة · بنشتغل مع براندات الخليج ومصر",cap:{shoes:"أحذية",fashion:"أزياء",ai:"إعلان AI"}},
-en:{nav1:"Services",nav2:"Work",nav3:"Plans",navc:"Get a free video",
+en:{navp:"Projects",jk:"Projects",jh:"Full campaigns, made with AI",jp:"Concept projects for brands we invented, to show what we can build for yours. Every image was made with AI: no studio, no location.",cn:"Concept",pj1:"Perfume campaign: one bottle, a falcon and the golden desert.",pj2:"Abaya campaign: stone steps, sandstone arches and wind across the dunes.",pj3:"Arabic coffee campaign: the pour, the steam, the ritual.",pj4:"Athar static ads with modern Arabic type.",nav1:"Services",nav2:"Work",nav3:"Plans",navc:"Get a free video",
 hk:"An AI-only ad agency",h1:"Ads that leave a <em>mark</em>",
 hp:"A full AI agency: video ads, product photos, logos and identity, websites and social content. No shoot, no location. For brands in the Gulf and Egypt.",
 hc1:"Get a free test video",hc2:"See our work",s1b:"48 hours",s1:"to your first video",s2:"ready for Reels and ads",s3b:"5 photos",s3:"is all we need",
