@@ -65,7 +65,7 @@ nav .links a:not(.btn):hover{color:var(--ink)}
 .svc .pr span{color:var(--gold)}
 @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .card{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);cursor:pointer;padding:0;color:var(--ink);font:inherit;text-align:start}
 .card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover img,.card:hover video{transform:scale(1.04)}
@@ -142,7 +142,7 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
       <div><div class="n">01</div><h3 data-t="a1"></h3><p data-t="a1p"></p><div class="pr"><span data-t="from"></span> $40</div></div>
       <div><div class="n">02</div><h3 data-t="a2"></h3><p data-t="a2p"></p><div class="pr"><span data-t="from"></span> $80</div></div>
       <div><div class="n">03</div><h3 data-t="a3"></h3><p data-t="a3p"></p><div class="pr"><span data-t="from"></span> $200</div></div>
-      <div><div class="n">04</div><h3 data-t="a4"></h3><p data-t="a4p"></p><div class="pr"><span data-t="from"></span> $150</div></div>
+      <div><div class="n">04</div><h3 data-t="a4"></h3><p data-t="a4p"></p><div class="pr"><span data-t="from"></span> $30</div></div>
     </div>
   </div>
 </section>
@@ -205,13 +205,13 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
 const B='https://turkeymohamed52-crypto.github.io/mnstudio/';
 const T={
 ar:{nav1:"الخدمات",nav2:"الأعمال",nav3:"الباقات",navc:"اطلب فيديو مجاني",
-hk:"إيجنسي إعلانات فيديو بالذكاء الاصطناعي",h1:"إعلانات تسيب <em>أثر</em>",
+hk:"إيجنسي إعلانات بالذكاء الاصطناعي فقط",h1:"إعلانات تسيب <em>أثر</em>",
 hp:"بنحوّل صور منتجك لإعلانات فيديو سينمائية للريلز وتيك توك وسناب، من غير تصوير ولا لوكيشن. للبراندات في الخليج ومصر.",
 hc1:"اطلب فيديو تجريبي مجاني",hc2:"شوف الشغل",s1b:"48 ساعة",s1:"أول فيديو في إيدك",s2:"جاهز للريلز والإعلانات",s3b:"من 5 صور",s3:"نعمل إعلان كامل",
 svk:"الخدمات",svh:"كل اللي البراند محتاجه في فيديو",svp:"السعر بيتحدد حسب نوع الفيديو وحجم البراند، والأرقام دي بداية الأسعار.",
 from:"يبدأ من",a1:"فيديو منتج",a1p:"8 لـ 10 ثواني، لقطات سينمائية لمنتجك من صوره بس.",a2:"إعلان سينمائي",a2p:"15 لـ 20 ثانية، حركة كاميرا ولوكيشن ولوجو في الآخر.",
-a3:"إعلان بقصة",a3p:"30 ثانية بفكرة وسيناريو وتعليق صوتي خليجي أو مصري.",a4:"تصوير حقيقي",a4p:"تصوير في الاستوديو بإضاءة احترافية ومونتاج على المزيكا.",
-wk:"الأعمال",wh:"من شغلنا",wp:"دوس على أي فيديو علشان تتفرج عليه بالصوت.",
+a3:"إعلان بقصة",a3p:"30 ثانية بفكرة وسيناريو وتعليق صوتي خليجي أو مصري.",a4:"صور إعلانية AI",a4p:"5 صور إعلانية لمنتجك في لوكيشنات مختلفة، للبوستات والمتجر.",
+wk:"الأعمال",wh:"من شغلنا",wp:"كل الفيديوهات دي معمولة بالذكاء الاصطناعي من صور المنتج بس. دوس على أي فيديو علشان تتفرج عليه.",
 pk:"الباقات الشهرية",ph:"محتوى ثابت كل شهر",pp:"للبراندات اللي محتاجة فيديوهات طول الوقت للإعلانات والصفحة.",
 mo:" / شهريًا",p1:"بداية",p1a:"4 فيديوهات سينمائية",p1b:"تعديلين على كل فيديو",p1c:"تسليم خلال أسبوع",
 p2:"نمو",p2a:"8 فيديوهات",p2b:"نسختين من كل فيديو لتجربة الإعلانات",p2c:"أفكار وسيناريو من عندنا",
@@ -223,13 +223,13 @@ r3:"التنفيذ",r3p:"بنولّد المشاهد بالذكاء الاصطن
 ch:"خلّي إعلانك الجاي يسيب أثر",cp:"ابعتلنا اسم البراند وصورة منتج واحد، ونعملك فيديو تجريبي 10 ثواني مجانًا.",
 cw:"كلمنا على واتساب",ce:"ابعتلنا إيميل",ci:"تابع شغلنا على إنستجرام",ft:"القاهرة · بنشتغل مع براندات الخليج ومصر",cap:{shoes:"أحذية",fashion:"أزياء",ai:"إعلان AI"}},
 en:{nav1:"Services",nav2:"Work",nav3:"Plans",navc:"Get a free video",
-hk:"AI video ad agency",h1:"Ads that leave a <em>mark</em>",
+hk:"An AI-only ad agency",h1:"Ads that leave a <em>mark</em>",
 hp:"We turn your product photos into cinematic video ads for Reels, TikTok and Snapchat. No shoot, no location. For brands in the Gulf and Egypt.",
 hc1:"Get a free test video",hc2:"See our work",s1b:"48 hours",s1:"to your first video",s2:"ready for Reels and ads",s3b:"5 photos",s3:"is all we need",
 svk:"Services",svh:"Every video your brand needs",svp:"Price depends on the video type and the size of your brand. These are starting prices.",
 from:"From",a1:"Product clip",a1p:"8–10 seconds of cinematic shots made from your product photos.",a2:"Cinematic ad",a2p:"15–20 seconds with camera moves, a setting and your logo at the end.",
-a3:"Story ad",a3p:"30 seconds with an idea, a script and a Gulf or Egyptian voice-over.",a4:"Studio shoot",a4p:"Real studio filming with pro lighting, edited to music.",
-wk:"Work",wh:"Selected work",wp:"Tap any video to watch it with sound.",
+a3:"Story ad",a3p:"30 seconds with an idea, a script and a Gulf or Egyptian voice-over.",a4:"AI ad photos",a4p:"5 ad photos of your product in different settings, for posts and your store.",
+wk:"Work",wh:"Selected work",wp:"Every video here was made with AI from product photos only. Tap any video to watch it.",
 pk:"Monthly plans",ph:"Fresh content every month",pp:"For brands that need new videos for ads and their page all the time.",
 mo:" / month",p1:"Starter",p1a:"4 cinematic videos",p1b:"2 revisions per video",p1c:"Delivered within a week",
 p2:"Growth",p2a:"8 videos",p2b:"2 versions of each for ad testing",p2c:"Ideas and scripts by us",
@@ -241,7 +241,7 @@ r3:"Production",r3p:"We generate the scenes with AI and edit the film.",r4:"Deli
 ch:"Make your next ad leave a mark",cp:"Send us your brand name and one product photo, and we'll make a free 10-second test video.",
 cw:"Chat on WhatsApp",ce:"Email us",ci:"Follow our work on Instagram",ft:"Cairo · Working with brands in the Gulf and Egypt",cap:{shoes:"Footwear",fashion:"Fashion",ai:"AI ad"}}
 };
-const W=[["w3","ai"],["w5","ai"],["w8","ai"],["w4","ai"],["w7","ai"],["w12","shoes"],["w22","shoes"],["w11","shoes"],["w15","shoes"],["w16","shoes"],["w13","fashion"],["w14","fashion"],["w17","fashion"],["w20","fashion"],["w21","fashion"],["w9","shoes"],["w10","shoes"],["w19","fashion"],["w18","fashion"],["w6","ai"]];
+const W=[["w3","ai"],["w5","ai"],["w8","ai"],["w4","ai"],["w7","ai"],["w6","ai"]];
 const g=document.getElementById('grid');
 g.innerHTML=W.map(w=>`<button class="card" data-v="${w[0]}" data-c="${w[1]}"><img src="https://turkeymohamed52-crypto.github.io/mnstudio/${w[0]}.jpg" alt="" loading="lazy"><span class="cap"></span></button>`).join('');
 let L='ar';try{L=localStorage.getItem('athar-lang')||(navigator.language.startsWith('ar')?'ar':'en')}catch(e){}
