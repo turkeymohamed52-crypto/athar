@@ -117,6 +117,30 @@ dialog .in{position:relative;width:min(92vw,calc(86vh*9/16));aspect-ratio:9/16}
 dialog video{width:100%;height:100%;border-radius:16px;background:#000}
 dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:44px;border-radius:50%;border:1px solid #555;background:#111;color:#fff;font-size:22px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== motion + 3D ===== */
+header.band{position:relative;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header.band .wrap{position:relative;z-index:1}
+.reel{transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 30px 90px rgba(255,90,31,.25)}
+.rv{opacity:0;transform:translateY(40px) scale(.98);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;will-change:transform}
+.tilt:hover{box-shadow:0 20px 60px rgba(255,90,31,.18)}
+.mq{overflow:hidden;border-block:1px solid #2a2622;background:#0e0d0c;padding:18px 0;direction:ltr}
+.mq .tr{display:flex;gap:48px;width:max-content;animation:mq 28s linear infinite}
+.mq span{font:800 clamp(22px,3vw,40px) Montserrat,Tajawal,sans-serif;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px #a89e91;white-space:nowrap}
+.mq span:nth-child(3n+1){color:#ff5a1f;-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,90,31,.10),transparent 60%);transition:transform .15s linear}
+.hero h1{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.hero .kick{animation:rise 1s .1s both}.hero p{animation:rise 1s .25s both}.hero .cta{animation:rise 1s .4s both}.hero .stats{animation:rise 1s .55s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.btn.f{position:relative;overflow:hidden}
+.btn.f::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.pjc .im a{transform:translateZ(20px)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}.mq .tr{animation:none}#scene{display:none}}
 </style>
 </head>
 <body>
@@ -134,7 +158,9 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
   </div>
 </nav>
 
+<div id="glow"></div>
 <header class="band" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div>
       <div class="kick" data-t="hk"></div>
@@ -151,6 +177,7 @@ dialog button{position:absolute;top:-52px;inset-inline-end:0;width:44px;height:4
   </div>
 </header>
 
+<div class="mq" aria-hidden="true"><div class="tr"><span>VIDEO ADS</span><span>إعلانات فيديو</span><span>PRODUCT PHOTOS</span><span>صور منتجات</span><span>BRANDING</span><span>هوية</span><span>WEBSITES</span><span>مواقع</span><span>SOCIAL CONTENT</span><span>محتوى</span><span>AI ONLY</span><span>أثر</span><span>VIDEO ADS</span><span>إعلانات فيديو</span><span>PRODUCT PHOTOS</span><span>صور منتجات</span><span>BRANDING</span><span>هوية</span><span>WEBSITES</span><span>مواقع</span><span>SOCIAL CONTENT</span><span>محتوى</span><span>AI ONLY</span><span>أثر</span></div></div>
 <section class="band alt" id="services">
   <div class="wrap">
     <div class="head"><div class="kick" data-t="svk"></div><h2 data-t="svh"></h2><p data-t="svp"></p></div>
@@ -291,6 +318,53 @@ const close=()=>{pv.pause();d.close()};
 document.getElementById('x').addEventListener('click',close);
 d.addEventListener('click',e=>{if(e.target===d)close()});
 d.addEventListener('close',()=>pv.pause());
+}
+</script>
+
+<script type="module">
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal + tilt
+document.querySelectorAll('.head,.svc>div,.pk>div,.steps>div,.pjc,.grid>*,.ct>*').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach((e,i)=>{e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)});watch();setTimeout(watch,800);
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!RM){document.querySelectorAll('.svc>div,.pk>div,.pjc,.reel').forEach(c=>{c.classList.add('tilt');c.addEventListener('mousemove',ev=>{const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+ const g=document.getElementById('glow');addEventListener('pointermove',e=>g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`)}else{document.getElementById('glow').remove()}
+// three.js scene
+if(!RM){
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+const cv=document.getElementById('scene'),hd=cv.parentElement;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0e0d0c,.055);
+const C=new THREE.PerspectiveCamera(55,1,.1,100);C.position.set(0,1.6,9);
+// sand dune particle field
+const N=innerWidth<700?70:120,geo=new THREE.BufferGeometry(),pos=new Float32Array(N*N*3);
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=(i*N+j)*3;pos[k]=(i/N-.5)*34;pos[k+2]=(j/N-.5)*34;pos[k+1]=0}
+geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dots=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd9c3a1,size:.05,transparent:true,opacity:.55}));dots.position.y=-2.2;S.add(dots);
+// glowing orb (sun) + halo
+const orb=new THREE.Mesh(new THREE.SphereGeometry(.55,48,48),new THREE.MeshBasicMaterial({color:0xffd9bd}));
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,122,61,.95)');gr.addColorStop(.25,'rgba(255,90,31,.45)');gr.addColorStop(1,'rgba(255,90,31,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(6,6,1);
+const sun=new THREE.Group();sun.add(orb,halo);S.add(sun);
+// 3D ring (portal)
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.035,16,160),new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:.9}));
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.4,.012,8,160),new THREE.MeshBasicMaterial({color:0xd9c3a1,transparent:true,opacity:.35}));sun.add(ring,ring2);
+// light trail (the Athar mark) as glowing tube
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-9,-2,1),new THREE.Vector3(-5,-1.4,0),new THREE.Vector3(-1.5,0,-.5),new THREE.Vector3(1.2,1,-1),new THREE.Vector3(2.6,1.6,-1)]);
+const trail=new THREE.Mesh(new THREE.TubeGeometry(curve,200,.045,8,false),new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:.0,blending:THREE.AdditiveBlending}));S.add(trail);
+const spark=new THREE.Sprite(halo.material.clone());spark.scale.set(1.4,1.4,1);S.add(spark);
+let W=0,H=0;const size=()=>{W=hd.clientWidth;H=hd.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();const m=W<860;sun.position.set(m?0:-3.2,m?2.4:.9,-1)};size();addEventListener('resize',size);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hd);
+const t0=performance.now();
+(function loop(){requestAnimationFrame(loop);if(!vis||document.hidden)return;const t=(performance.now()-t0)/1000,a=geo.attributes.position.array;
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=(i*N+j)*3,x=a[k],z=a[k+2];a[k+1]=Math.sin(x*.35+t*.6)*.45+Math.cos(z*.4+t*.4)*.35+Math.sin((x+z)*.15+t*.3)*.5}
+geo.attributes.position.needsUpdate=true;
+ring.rotation.x=t*.35;ring.rotation.y=t*.5;ring2.rotation.x=-t*.2;ring2.rotation.z=t*.25;
+halo.material.opacity=.85+Math.sin(t*2)*.15;
+trail.material.opacity=Math.min(.85,t*.5);const u=(t*.18)%1;spark.position.copy(curve.getPointAt(u));
+C.position.x+=(mx*1.6-C.position.x)*.04;C.position.y+=(1.6-my*1.2-C.position.y)*.04;C.lookAt(0,.3,0);
+R.render(S,C)})();
 }
 </script>
 </body>
