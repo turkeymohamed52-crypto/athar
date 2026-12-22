@@ -353,7 +353,7 @@ const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.4,.012,8,160),new THREE.Mes
 const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-9,-2,1),new THREE.Vector3(-5,-1.4,0),new THREE.Vector3(-1.5,0,-.5),new THREE.Vector3(1.2,1,-1),new THREE.Vector3(2.6,1.6,-1)]);
 const trail=new THREE.Mesh(new THREE.TubeGeometry(curve,200,.045,8,false),new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:.0,blending:THREE.AdditiveBlending}));S.add(trail);
 const spark=new THREE.Sprite(halo.material.clone());spark.scale.set(1.4,1.4,1);S.add(spark);
-let W=0,H=0;const size=()=>{W=hd.clientWidth;H=hd.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();const m=W<860;sun.position.set(m?0:-3.2,m?2.4:.9,-1)};size();addEventListener('resize',size);
+let W=0,H=0;const size=()=>{W=hd.clientWidth;H=hd.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();const m=W<860;sun.position.set(m?0:-.4,m?2.6:2.5,-2)};size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hd);
 const t0=performance.now();
