@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QATR · Oriental sweets · Cairo — Concept by Athar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;500&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b120d;--fg:#f5e9d7;--ac:#e0a043;--mu:rgba(239,233,221,.66);--ln:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Fraunces',serif;font-weight:400;letter-spacing:.01em}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:min(1180px,92vw);margin:auto}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);transition:background .4s}
+nav.s{background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.logo{font-size:1.5rem;letter-spacing:.3em}.logo i{font-style:normal;font-family:Tajawal;font-size:1rem;letter-spacing:0;margin-inline-start:.6em;opacity:.8}
+nav a{color:inherit;text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;padding:9px 18px;border-radius:99px}
+.hero{height:100svh;position:relative;overflow:hidden;display:grid;align-items:end}
+.hero img{position:absolute;inset:0;transform:scale(1.15);animation:hz 9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hz{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.1) 35%,rgba(0,0,0,.78))}
+.hero .wrap{position:relative;z-index:2;color:#fff;padding-bottom:9vh}
+.kind{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(2.6rem,7vw,6rem);line-height:1.02;margin:.25em 0 .2em;max-width:14ch}
+.ar{font-family:Tajawal;font-size:clamp(1.1rem,2vw,1.4rem);opacity:.9;direction:rtl}
+.hero .ln{overflow:hidden}.hero .ln>*{display:block;transform:translateY(110%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .ln:nth-child(2)>*{animation-delay:.15s}.hero .ln:nth-child(3)>*{animation-delay:.3s}
+@keyframes up{to{transform:none}}
+section{padding:clamp(70px,11vw,140px) 0}
+.lead{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.4;max-width:30ch;font-family:'Fraunces',serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--ln)}
+.stats div{padding:28px 0;border-inline-end:1px solid var(--ln);padding-inline-start:4px}.stats div:last-child{border:0}
+.stats b{display:block;font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2rem,4vw,3.4rem);color:var(--ac)}
+.stats span{color:var(--mu);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.f img{aspect-ratio:3/4;border-radius:4px;margin-bottom:20px}.f h3{font-size:1.6rem;margin-bottom:6px}.f p{color:var(--mu)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:0;min-height:90vh}
+.split .im{overflow:hidden}.split .im img{transform:scale(1.12);transition:transform 2s cubic-bezier(.2,.7,.2,1)}.split.in .im img{transform:none}
+.split .tx{display:grid;align-content:center;padding:8vw;background:var(--ac);color:var(--bg)}
+.split h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;margin-bottom:24px}
+.btn{display:inline-block;margin-top:28px;padding:16px 30px;border-radius:99px;background:var(--fg);color:var(--bg);text-decoration:none;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;width:max-content}
+.gal{columns:3 260px;column-gap:14px}.gal img{margin-bottom:14px;border-radius:4px;height:auto;break-inside:avoid}
+.contact{text-align:center}.contact h2{font-size:clamp(2.2rem,5vw,4.4rem);margin-bottom:10px}.contact p{color:var(--mu)}
+.contact .btn{background:var(--ac);color:#fff}
+footer{border-top:1px solid var(--ln);padding:26px 4vw;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mu);font-size:.8rem}
+footer a{color:var(--ac);text-decoration:none}
+.badge{position:fixed;bottom:16px;inset-inline-end:16px;z-index:9;background:rgba(0,0,0,.72);color:#fff;font-size:.72rem;letter-spacing:.08em;padding:8px 14px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:820px){nav a{padding:8px 12px;font-size:.7rem}.logo{font-size:1.15rem;letter-spacing:.2em}.split .tx{padding:14vw 7vw}.fs{grid-template-columns:1fr}.split{grid-template-columns:1fr}.split .im{height:70vh}.stats{grid-template-columns:1fr}.stats div{border-inline-end:0;border-bottom:1px solid var(--ln)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero .ln>*{transform:none}}
+</style></head><body>
+<nav><div class="logo">QATR<i>قطر</i></div><a href="#contact">Order a box</a></nav>
+<header class="hero"><img src="c/r_45.jpg" alt=""><div class="wrap"><div class="ln"><span class="kind">Oriental sweets · Cairo</span></div><div class="ln"><h1>Kunafa, the way Cairo remembers it</h1></div><div class="ln"><span class="ar">الكنافة زي ما القاهرة فاكراها</span></div></div></header>
+<section><div class="wrap"><p class="lead rv">Hand-pulled kunafa, basbousa and qatayef baked every night in an old Cairo kitchen and boxed for your table.</p><div class="stats"><div class="rv"><b>1974</b><span>Family recipe</span></div><div class="rv"><b>24</b><span>Sweets</span></div><div class="rv"><b>2 h</b><span>Delivery</span></div></div></div></section>
+<section style="padding-top:0"><div class="wrap fs"><div class="f rv"><img src="c/r_43.jpg" alt="" loading="lazy"><h3>Baked every night</h3><p>Small batches, finished with warm syrup at sunrise.</p></div><div class="f rv"><img src="c/r_48.jpg" alt="" loading="lazy"><h3>Gift boxes</h3><p>Hand-tied boxes for Ramadan, weddings and visits.</p></div><div class="f rv"><img src="c/r_46.jpg" alt="" loading="lazy"><h3>Delivered warm</h3><p>Across Cairo and Giza within two hours.</p></div></div></section>
+<div class="split"><div class="im"><img src="c/r_49.jpg" alt="" loading="lazy"></div><div class="tx"><h2 class="rv">Kunafa, the way Cairo remembers it</h2><p class="rv">Hand-pulled kunafa, basbousa and qatayef baked every night in an old Cairo kitchen and boxed for your table.</p><a class="btn rv" href="#contact">Order a box</a></div></div>
+<section><div class="wrap gal"><img class="rv" src="c/r_45.jpg" alt="" loading="lazy"><img class="rv" src="c/r_43.jpg" alt="" loading="lazy"><img class="rv" src="c/r_48.jpg" alt="" loading="lazy"><img class="rv" src="c/r_46.jpg" alt="" loading="lazy"><img class="rv" src="c/r_44.jpg" alt="" loading="lazy"><img class="rv" src="c/r_47.jpg" alt="" loading="lazy"><img class="rv" src="c/r_49.jpg" alt="" loading="lazy"></div></section>
+<section class="contact" id="contact"><div class="wrap"><h2 class="rv">Order a box</h2><p class="rv">This is a concept website for an invented brand, designed and built by Athar Agency.</p><a class="btn rv" href="https://wa.me/201011547436">Want a site like this? WhatsApp Athar</a></div></section>
+<footer><span>© QATR — concept brand</span><span>Concept website by <a href="index.html">Athar Agency · أثر</a> · MADE BY MN STUDIO</span></footer>
+<a class="badge" href="index.html">Concept by Athar · أثر</a>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+addEventListener('scroll',()=>document.querySelector('nav').classList.toggle('s',scrollY>60),{passive:true});
+document.querySelectorAll('.rv,.split').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body></html>
